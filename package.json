@@ -1,0 +1,14 @@
+{
+  "name": "context-meter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "demo": "node cli.js"
+  },
+  "dependencies": {
+    "js-tiktoken": "1.0.21"
+  }
+}

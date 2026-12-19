@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Context Meter · RAG playground</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f5f9;color:#16283c;font:16px/1.5 system-ui}
+main{max-width:1080px;margin:auto;padding:4vw 20px}
+header,nav,.bar,.row{display:flex;align-items:center;gap:12px}
+header,nav{justify-content:space-between;flex-wrap:wrap}
+h1,h2,p{margin:0}
+h1{font-size:clamp(32px,5vw,54px);letter-spacing:-2px}
+h2{font-size:17px;margin-bottom:12px}
+a,small{color:#5341c7;font-weight:600}
+section{background:white;padding:20px;border-radius:18px;margin-top:18px;border:1px solid #dde2ed;min-width:0}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
+input,button{font:inherit;border:1px solid #d7deeb;border-radius:9px;padding:9px;background:white;color:inherit}
+button{cursor:pointer;color:#4639af}
+button:hover{background:#eeeaff}
+input{width:100%;accent-color:#5543ca}
+#query{margin:12px 0}
+.bar{gap:0;height:16px;border-radius:10px;overflow:hidden;background:#e8edf5;margin:16px 0}
+.bar span{height:100%}
+.row{border-top:1px solid #edf0f6;padding:12px 0;font-size:14px}
+.row p{flex:1}
+.row small{min-width:84px;text-align:right;color:#785833}
+.row.included small{color:#007b65}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#13233e;color:#defcf5;padding:16px;border-radius:12px;font:14px/1.7 monospace}
+#summary{font-weight:600}
+@media(max-width:740px){.grid{display:block}.row{flex-wrap:wrap}.row p{flex-basis:65%}main{padding:16px}}
+</style>
+<main>
+<header><small>RETRIEVAL LAB / 01</small><a href="https://github.com/masoud1369-commits/context-meter">View source ↗</a></header>
+<h1>Context Meter</h1>
+<p>Which passages fit before the model answers?</p>
+<section>
+<nav><label for="query">Question</label><div><button>Fiber installation</button> <button>نصب فیبر</button> <button>Refund</button></div></nav>
+<input id="query" dir="auto" maxlength="500" value="Fiber installation">
+<nav><label for="windowSize">Window · <output id="size"></output></label><label>Reply reserve <input style="width:85px" id="reserve" type="number" min="0" max="256" value="24"></label></nav>
+<input type="range" id="windowSize" min="32" max="256" value="80">
+<div class="bar"><span style="background:#5948d6"></span><span style="background:#09997d"></span></div>
+<div id="summary" role="status"></div>
+<p>Demo units: words and punctuation. No API calls or billing.</p>
+</section>
+<div class="grid">
+<section><h2>Sources · cosine similarity</h2><div id="results"></div></section>
+<section><h2>Assembled prompt</h2><pre id="preview"></pre><p>TF–IDF ranks shared terms. Try shrinking the window or switching to Persian.</p></section>
+</div>
+</main>
+<script src="engine.js"></script>
+<script src="sample.js"></script>
+<script src="ui.js"></script>
+</html>
