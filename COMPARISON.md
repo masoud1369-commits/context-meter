@@ -1,5 +1,9 @@
 # When does greedy packing miss a better combination?
 
+Open `index.html` to try the same question with a window of 66 and a reserve
+of 24. Both selections use 42 demo units (words and punctuation). Move the
+slider to see when the scores match. Reset example restores the original inputs.
+
 Run `npm ci`, then `npm run demo -- --compare "installation appointment" 70 24`.
 With 46 input tokens available, greedy takes A1 (44 tokens, score 0.344).
 Taking A3 and A2 together uses 46 tokens and scores 0.444.

@@ -1,4 +1,4 @@
-const {pack} = require("./engine");
+const packSubset = typeof module === "undefined" ? pack : require("./engine").pack;
 
 function summary(result) {
   const included = result.decisions.filter(row => row.status === "included");
@@ -12,7 +12,7 @@ function summary(result) {
 function compare(search, question, limit, reserve, count) {
   const rows = search(question).filter(row => row.score > 0);
   if (rows.length > 12) throw new RangeError("Comparison supports at most 12 matching passages.");
-  const evaluate = subset => pack(() => subset, question, limit, reserve, count);
+  const evaluate = subset => packSubset(() => subset, question, limit, reserve, count);
   const greedy = summary(evaluate(rows));
   let best = greedy;
   for (let mask = 0; mask < 2 ** rows.length; mask++) {
@@ -24,4 +24,4 @@ function compare(search, question, limit, reserve, count) {
   return {greedy, best};
 }
 
-module.exports = {compare};
+if (typeof module !== "undefined") module.exports = {compare};

@@ -2,7 +2,8 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Context Meter · RAG playground</title>
+<title>Context Meter · Compare RAG context strategies</title>
+<meta name="description" content="Compare two ways to fit English and Persian passages into a RAG prompt. Explore scores and source choices locally without an API key.">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f4f5f9;color:#16283c;font:16px/1.5 system-ui}
@@ -28,17 +29,24 @@ input{width:100%;accent-color:#5543ca}
 .row.included small{color:#007b65}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#13233e;color:#defcf5;padding:16px;border-radius:12px;font:14px/1.7 monospace}
 #summary{font-weight:600}
+#comparison{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+#comparison output{flex:1 1 210px;padding:14px;background:#eeeaff;border-radius:12px;color:#382994;font-weight:650}
+#comparison output:last-child{background:#dcfaf2;color:#075b4e}
+#comparison:has(output:empty){display:none}
 @media(max-width:740px){.grid{display:block}.row{flex-wrap:wrap}.row p{flex-basis:65%}main{padding:16px}}
 </style>
 <main>
-<header><small>RETRIEVAL LAB / 01</small><a href="https://github.com/masoud1369-commits/context-meter">View source ↗</a></header>
+<header><small>RETRIEVAL LAB / 01</small><a href="https://github.com/masoud1369-commits/context-meter">☆ Star on GitHub ↗</a></header>
 <h1>Context Meter</h1>
-<p>Which passages fit before the model answers?</p>
+<p>Does picking the highest-ranked passage first leave room for a better combination?</p>
 <section>
-<nav><label for="query">Question</label><div><button>Fiber installation</button> <button>نصب فیبر</button> <button>Refund</button></div></nav>
-<input id="query" dir="auto" maxlength="500" value="Fiber installation">
+<nav><label for="query">Question</label><div><button id="example">Reset example</button> <button>Fiber installation</button> <button>نصب فیبر</button> <button>Refund</button></div></nav>
+<input id="query" dir="auto" maxlength="500" value="installation appointment">
 <nav><label for="windowSize">Window · <output id="size"></output></label><label>Reply reserve <input style="width:85px" id="reserve" type="number" min="0" max="256" value="24"></label></nav>
-<input type="range" id="windowSize" min="32" max="256" value="80">
+<input type="range" id="windowSize" min="32" max="256" value="66">
+<div id="comparison"><output id="greedy"></output><output id="best"></output></div>
+<p id="gap"></p>
+<p>Scores sum cosine similarities, not answer quality. The budget bar and prompt below follow greedy selection.</p>
 <div class="bar"><span style="background:#5948d6"></span><span style="background:#09997d"></span></div>
 <div id="summary" role="status"></div>
 <p>Demo units: words and punctuation. No API calls or billing.</p>
@@ -49,6 +57,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#13233e;color:#defcf5
 </div>
 </main>
 <script src="engine.js"></script>
+<script src="compare.js"></script>
 <script src="sample.js"></script>
 <script src="ui.js"></script>
 </html>

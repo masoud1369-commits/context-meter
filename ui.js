@@ -11,8 +11,18 @@ function update() {
   for (const bar of bars) bar.style.width = "0";
   let result;
   try {
-    result = pack(search, element("query").value.trim(), limit, reserve);
+    const question = element("query").value.trim();
+    result = pack(search, question, limit, reserve);
+    const {greedy, best} = compare(search, question, limit, reserve);
+    for (const [id, label, choice] of [["greedy", "Greedy", greedy], ["best", "Best subset", best]]) {
+      element(id).textContent = label + ": " + (choice.sources.join(" + ") || "no sources") +
+        " · " + choice.score.toFixed(3) + " · " + choice.used + " units";
+    }
+    const gap = best.score - greedy.score;
+    element("gap").textContent = gap > 0.0005 ? "Same budget, +" + gap.toFixed(3) + " score." :
+      greedy.sources.length ? "Greedy matches the best score at this precision." : "No matching passage fits.";
   } catch (error) {
+    for (const id of ["greedy", "best", "gap"]) element(id).textContent = "";
     element("summary").textContent = error.message;
     return;
   }
@@ -38,7 +48,9 @@ function update() {
 document.addEventListener("input", update);
 for (const button of document.querySelectorAll("button")) {
   button.onclick = () => {
-    element("query").value = button.textContent;
+    if (button.id === "example") {
+      for (const id of ["query", "windowSize", "reserve"]) element(id).value = element(id).defaultValue;
+    } else element("query").value = button.textContent;
     update();
   };
 }
