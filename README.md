@@ -1,6 +1,6 @@
 # Context Meter
 
-[راهنمای فارسی](README.fa.md) · [Download the playground](https://github.com/masoud1369-commits/context-meter/archive/HEAD.zip)
+**[Try it live](https://masoud1369-commits.github.io/context-meter/)** · [راهنمای فارسی](README.fa.md) · [Download the playground](https://github.com/masoud1369-commits/context-meter/archive/HEAD.zip)
 
 **What should a retrieval system drop when the prompt is almost full?** Explore the decision for every passage, from cosine score to final prompt. Eight invented English and Persian support records. No API key, model download or customer data.
 
