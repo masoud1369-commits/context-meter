@@ -1,8 +1,10 @@
 "use strict";
 
 function terms(text) {
-  return text.normalize("NFKC").toLowerCase().replaceAll("ي", "ی").replaceAll("ك", "ک")
-    .match(/[\p{L}\p{N}]+/gu) || [];
+  const normalized = text.normalize("NFKC").toLowerCase().replaceAll("ي", "ی").replaceAll("ك", "ک")
+    .replace(/(\p{Script=Arabic})\u200c(?=\p{Script=Arabic})/gu, "$1");
+  return (normalized.match(/[\p{L}\p{N}]+/gu) || [])
+    .map(word => word.replace(/^(\p{Script=Arabic}{3,})ها(?:یی?)?$/u, "$1"));
 }
 
 function demoTokens(text) {
