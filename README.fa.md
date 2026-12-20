@@ -1,6 +1,6 @@
 # سهم هر متن از بودجهٔ مدل
 
-[English](README.md) · [دانلود پروژه](https://github.com/masoud1369-commits/context-meter/archive/HEAD.zip)
+**[اجرای آنلاین](https://masoud1369-commits.github.io/context-meter/)** · [English](README.md) · [دانلود پروژه](https://github.com/masoud1369-commits/context-meter/archive/HEAD.zip)
 
 فایل `index.html` را باز کنید و «نصب فیبر» را انتخاب کنید. با تغییر بودجه می‌بینید کدام متن وارد درخواست می‌شود و کدام به‌دلیل تکرار، نبود اشتراک واژگانی یا کمبود جا کنار می‌رود. هشت متن فارسی و انگلیسی ساختگی‌اند.
 
